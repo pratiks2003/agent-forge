@@ -8,3 +8,4 @@ export * from "./arrays/flatMap";
 export * from "./math/lerp";
 export * from "./async/debounce";
 export * from "./math/range";
+export * from "./math/median";

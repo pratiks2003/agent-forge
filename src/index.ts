@@ -9,3 +9,4 @@ export * from "./math/lerp";
 export * from "./async/debounce";
 export * from "./math/range";
 export * from "./math/median";
+export * from "./arrays/intersection";

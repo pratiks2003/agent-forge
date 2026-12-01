@@ -10,3 +10,4 @@ export * from "./async/debounce";
 export * from "./math/range";
 export * from "./math/median";
 export * from "./arrays/intersection";
+export * from "./strings/isPalindrome";

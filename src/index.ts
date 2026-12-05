@@ -12,3 +12,4 @@ export * from "./math/median";
 export * from "./arrays/intersection";
 export * from "./strings/capitalize";
 export * from "./arrays/sortBy";
+export * from "./math/clampedLerp";

@@ -14,3 +14,4 @@ export * from "./strings/capitalize";
 export * from "./arrays/sortBy";
 export * from "./math/clampedLerp";
 export * from "./arrays/frequencies";
+export * from "./arrays/partition";

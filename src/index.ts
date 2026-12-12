@@ -17,3 +17,4 @@ export * from "./arrays/frequencies";
 export * from "./arrays/partition";
 export * from "./strings/pad";
 export * from "./objects/pick";
+export * from "./async/memoize";

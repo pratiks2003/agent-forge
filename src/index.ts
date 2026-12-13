@@ -18,3 +18,4 @@ export * from "./arrays/partition";
 export * from "./strings/pad";
 export * from "./objects/pick";
 export * from "./async/memoize";
+export * from "./math/stddev";

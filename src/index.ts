@@ -21,3 +21,4 @@ export * from "./async/memoize";
 export * from "./math/stddev";
 export * from "./math/clampedMap";
 export * from "./arrays/sample";
+export * from "./strings/words";

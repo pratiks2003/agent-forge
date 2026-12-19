@@ -22,3 +22,4 @@ export * from "./math/stddev";
 export * from "./math/clampedMap";
 export * from "./arrays/sample";
 export * from "./strings/words";
+export * from "./arrays/takeWhile";

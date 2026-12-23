@@ -23,3 +23,4 @@ export * from "./math/clampedMap";
 export * from "./arrays/sample";
 export * from "./strings/words";
 export * from "./math/minMax";
+export * from "./objects/mapValues";

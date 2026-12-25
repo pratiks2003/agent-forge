@@ -25,3 +25,4 @@ export * from "./strings/words";
 export * from "./math/minMax";
 export * from "./objects/mapValues";
 export * from "./async/throttle";
+export * from "./math/inverseLerp";

@@ -1,35 +1,37 @@
 /**
- * Creates a new plain object by applying `fn` to every own enumerable key of
- * `obj`, using the returned string as the corresponding key in the result.
+ * Creates a new object with the same values as `obj` but with each key
+ * replaced by the result of calling `fn(key, value)` for that entry.
  *
- * - Iterates keys in insertion order (i.e. `Object.keys` order).
- * - The original object is **never** mutated.
- * - Symbol-keyed properties are silently ignored because `Object.keys` does
- *   not enumerate them.
- * - **Duplicate output keys:** if `fn` maps two different source keys to the
- *   same output key, the last entry in iteration order wins — consistent with
- *   `Object.fromEntries` semantics.
+ * Only own enumerable string keys (as returned by `Object.keys`) are
+ * processed. Symbol-keyed properties and inherited properties are silently
+ * ignored.
+ *
+ * **Duplicate keys**: if `fn` maps two different source keys to the same output
+ * key, the last entry in `Object.keys` iteration order wins — this is
+ * consistent with `Object.fromEntries` semantics.
+ *
+ * @param obj - The source plain object. Must not be `null` or a primitive.
+ * @param fn  - Mapping function receiving `(key, value)` and returning the new
+ *              string key to use in the output object.
+ * @returns A new `Record<string, V>` with transformed keys and original values.
+ * @throws {TypeError} If `obj` is `null`, not an object, or `fn` is not a function.
  *
  * @example
- * mapKeys({ a: 1, b: 2 }, k => k.toUpperCase())
+ * mapKeys({ a: 1, b: 2 }, k => k.toUpperCase());
  * // { A: 1, B: 2 }
  *
- * mapKeys({ foo_bar: 'x' }, k => k.replace(/_([a-z])/g, (_, c) => c.toUpperCase()))
- * // { fooBar: 'x' }
+ * @example
+ * mapKeys({ foo_bar: 'x', baz_qux: 'y' }, k =>
+ *   k.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase())
+ * );
+ * // { fooBar: 'x', bazQux: 'y' }
  *
- * // Duplicate key — last value wins
- * mapKeys({ a: 1, A: 2 }, k => k.toLowerCase())
+ * @example
+ * // Duplicate key — last entry wins
+ * mapKeys({ a: 1, A: 2 }, k => k.toLowerCase());
  * // { a: 2 }
  *
- * @param obj - A plain object whose keys will be transformed. Must not be
- *   `null`, a primitive, or any other non-object value.
- * @param fn  - A mapping function called with `(key, value)` for each own
- *   enumerable entry. Must return a string that becomes the new key.
- * @returns A new `Record<string, V>` with transformed keys and original values.
- * @throws {TypeError} If `obj` is `null` or not of type `'object'`.
- * @throws {TypeError} If `fn` is not a function.
- *
- * @complexity O(n) time and space where n is the number of own enumerable keys.
+ * @complexity O(n) where n is the number of own enumerable keys.
  */
 export function mapKeys<V>(
   obj: Readonly<Record<string, V>>,
@@ -49,18 +51,16 @@ export function mapKeys<V>(
   }
 
   const keys = Object.keys(obj);
-  // Use a null-prototype accumulator to avoid prototype pollution risks when
-  // fn returns keys like '__proto__' or 'constructor'.
-  const result = Object.create(null) as Record<string, V>;
+  // Use Object.create(null) during accumulation to avoid prototype pollution,
+  // then copy into a plain {} so the return type is a standard Record.
+  const safe = Object.create(null) as Record<string, V>;
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i] as string;
-    const value = obj[key] as V;
-    const newKey = fn(key, value);
-    result[newKey] = value;
+    const newKey = fn(key, obj[key] as V);
+    safe[newKey] = obj[key] as V;
   }
 
-  // Convert to a regular object so the return type behaves as a plain
-  // Record<string, V> (has normal Object.prototype methods available).
-  return Object.assign({}, result);
+  // Spread into a fresh plain object to give callers a standard prototype.
+  return { ...safe };
 }

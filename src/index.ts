@@ -26,3 +26,4 @@ export * from "./math/minMax";
 export * from "./objects/mapValues";
 export * from "./async/throttle";
 export * from "./algorithms/permutations";
+export * from "./objects/mapKeys";

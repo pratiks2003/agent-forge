@@ -52,6 +52,26 @@ describe("bisectLeft", () => {
     expect(bisectLeft(arr, 9999)).toBe(5000); // between 9998 and 10000
   });
 
+  it("large array: result matches linear scan reference (2^20 elements)", () => {
+    const n = 1 << 20; // 1 048 576
+    const arr = Array.from({ length: n }, (_, i) => i);
+    const target = 999_999;
+    const bsResult = bisectLeft(arr, target);
+    // linear reference
+    let linear = arr.length;
+    for (let i = 0; i < arr.length; i++) {
+      if ((arr[i] as number) >= target) {
+        linear = i;
+        break;
+      }
+    }
+    expect(bsResult).toBe(linear);
+  });
+
+  it("handles floating-point values correctly", () => {
+    expect(bisectLeft([0.1, 0.2, 0.3], 0.2)).toBe(1);
+  });
+
   it("does not mutate the input array", () => {
     const arr = [1, 2, 3, 4] as const;
     const copy = [...arr];
@@ -149,6 +169,26 @@ describe("bisectRight", () => {
     const arr = Array.from({ length: 10_000 }, (_, i) => i * 2); // [0,2,4,...,19998]
     expect(bisectRight(arr, 9998)).toBe(5000);
     expect(bisectRight(arr, 9999)).toBe(5000); // between 9998 and 10000
+  });
+
+  it("large array: result matches linear scan reference (2^20 elements)", () => {
+    const n = 1 << 20; // 1 048 576
+    const arr = Array.from({ length: n }, (_, i) => i);
+    const target = 999_999;
+    const bsResult = bisectRight(arr, target);
+    // linear reference: first index > target
+    let linear = arr.length;
+    for (let i = 0; i < arr.length; i++) {
+      if ((arr[i] as number) > target) {
+        linear = i;
+        break;
+      }
+    }
+    expect(bsResult).toBe(linear);
+  });
+
+  it("handles floating-point values correctly", () => {
+    expect(bisectRight([0.1, 0.2, 0.3], 0.2)).toBe(2);
   });
 
   it("does not mutate the input array", () => {

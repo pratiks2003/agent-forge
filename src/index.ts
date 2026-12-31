@@ -28,3 +28,4 @@ export * from "./async/throttle";
 export * from "./algorithms/permutations";
 export * from "./objects/mapKeys";
 export * from "./arrays/bisect";
+export * from "./objects/mapEntries";
